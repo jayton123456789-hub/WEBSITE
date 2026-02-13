@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Example</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{
+background:#0b0b0f;
+color:white;
+overflow-x:hidden;
+}
+.loader{
+position:fixed;
+inset:0;
+background:#0b0b0f;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+.loader .bar{
+width:120px;
+height:2px;
+background:rgba(255,255,255,.2);
+overflow:hidden;
+margin-bottom:15px;
+}
+.loader .bar::after{
+content:'';
+display:block;
+height:100%;
+width:0%;
+background:white;
+animation:load 1.8s ease forwards;
+}
+@keyframes load{
+to{width:100%;}
+}
+.panel{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:25px;
+text-align:center;
+position:relative;
+}
+.hero{
+background:radial-gradient(circle at 30% 30%,#1a1a2e,#0b0b0f 70%);
+}
+.hero h1{
+font-size:42px;
+letter-spacing:2px;
+opacity:0;
+}
+.scroll{
+position:absolute;
+bottom:30px;
+width:20px;
+height:35px;
+border:1px solid rgba(255,255,255,.4);
+border-radius:20px;
+}
+.scroll::after{
+content:'';
+position:absolute;
+top:6px;
+left:50%;
+transform:translateX(-50%);
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:scroll 2s infinite;
+}
+@keyframes scroll{
+0%{opacity:0;transform:translate(-50%,0);}
+50%{opacity:1;}
+100%{opacity:0;transform:translate(-50%,12px);}
+}
+.about{
+background:linear-gradient(to bottom,#0b0b0f,#141420);
+}
+.glass{
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:20px;
+width:100%;
+max-width:400px;
+box-shadow:0 0 40px rgba(255,255,255,.05);
+opacity:0;
+transform:translateY(50px);
+}
+.story{
+background:#0b0b0f;
+}
+.story h2{
+font-weight:300;
+font-size:24px;
+max-width:300px;
+opacity:0;
+}
+.gallery{
+background:#111;
+overflow:hidden;
+}
+.carousel{
+display:flex;
+height:80vh;
+width:300%;
+}
+.slide{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+background:#1a1a2e;
+margin:0 10px;
+border-radius:20px;
+transition:.4s;
+}
+.slide:active{
+transform:scale(.96);
+}
+</style>
+</head>
+<body>
+
+<div class="loader">
+<div class="bar"></div>
+<p>Entering</p>
+</div>
+
+<section class="panel hero">
+<h1>Example</h1>
+<div class="scroll"></div>
+</section>
+
+<section class="panel about">
+<div class="glass">
+<h2>About</h2>
+<p>A dark romantic cinematic mobile experience. Built with intention.</p>
+</div>
+</section>
+
+<section class="panel story">
+<h2>Every swipe reveals something deeper.</h2>
+</section>
+
+<section class="panel gallery">
+<div class="carousel">
+<div class="slide">Image 1</div>
+<div class="slide">Image 2</div>
+<div class="slide">Image 3</div>
+</div>
+</section>
+
+<script>
+window.addEventListener("load",()=>{
+gsap.to(".loader",{opacity:0,duration:0.6,delay:1.8,onComplete:()=>document.querySelector(".loader").style.display="none"});
+gsap.to(".hero h1",{opacity:1,y:-10,duration:1,delay:2});
+
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.to(".glass",{
+scrollTrigger:{
+trigger:".about",
+start:"top 80%"
+},
+opacity:1,
+y:0,
+duration:1
+});
+
+gsap.to(".story h2",{
+scrollTrigger:{
+trigger:".story",
+start:"top 80%"
+},
+opacity:1,
+y:-10,
+duration:1
+});
+});
+</script>
+
+</body>
+</html>
